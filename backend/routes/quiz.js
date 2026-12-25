@@ -29,7 +29,7 @@ router.post("/generate-quiz", async (req, res) => {
     // Generate new quiz
     const completion = await groq.chat.completions.create({
       model: "openai/gpt-oss-20b",
-      reasoning_effort: "low",,
+      reasoning_effort: "low",
       messages: [
         {
           role: "system",
