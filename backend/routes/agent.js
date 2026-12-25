@@ -92,7 +92,8 @@ End the greeting by asking them what you can assist them with today. Keep it und
 `;
 
         const completion = await groq.chat.completions.create({
-            model: "llama-3.3-70b-versatile",
+            model: "openai/gpt-oss-120b",
+            reasoning_effort: "low",
             messages: [{ role: "system", content: greetingPrompt }],
             temperature: 0.9,
             max_tokens: 150,
