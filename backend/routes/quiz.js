@@ -28,7 +28,8 @@ router.post("/generate-quiz", async (req, res) => {
 
     // Generate new quiz
     const completion = await groq.chat.completions.create({
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
+      reasoning_effort: "low",,
       messages: [
         {
           role: "system",
@@ -90,7 +91,8 @@ router.post("/generate-character-quiz", async (req, res) => {
 
     // 2️⃣ Cache miss — generate from Groq API
     const completion = await groq.chat.completions.create({
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
+      reasoning_effort: "low",
       messages: [
         {
           role: "system",
